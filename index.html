@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panificadora Maranata - Os melhores pães da cidade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="header__logo">
+        <span class="logo-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="#D4A017"><path d="M12 2C11.5 4 10 6 8 7.5C6 9 4.5 10 3 10.5C4 11.5 5.5 12 7 12C8.5 12 10 11.5 11 10.5C10 12.5 8.5 14 7 15C5.5 16 4 16.5 3 17C4.5 18 6.5 18.5 8.5 18C10.5 17.5 12 16.5 13 15C13 17 12.5 19 12 21L12 21C13 21 14 19 14.5 17C15 15 15 13 14.5 11.5C16 13 18 14 20 14.5C20 13 19 11 17.5 9.5C16 8 14 7 12 6.5C13.5 5.5 14 4 14 2H12Z"/></svg></span>
+        <div class="logo-text">
+          <span class="logo-title">PANIFICADORA</span>
+          <span class="logo-subtitle">MARANATA</span>
+        </div>
+      </a>
+      <nav class="header__nav">
+        <a href="#inicio">INÍCIO</a>
+        <a href="#cardapio">CARDÁPIO</a>
+        <a href="#localizacao">LOCALIZAÇÃO</a>
+        <a href="#contato">CONTATO</a>
+      </nav>
+      <div class="header__actions">
+        <button class="btn btn--whatsapp" onclick="window.open('https://wa.me/5511970277484?text=Oi!%20Gostaria%20de%20fazer%20um%20pedido','_blank')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </button>
+        <button class="btn btn--cart" id="cartToggle" onclick="toggleCart()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg> <span id="cartCount">0</span>
+        </button>
+      </div>
+      <button class="header__mobile-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="inicio" class="hero">
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <h1>Experimente os melhores pães da cidade</h1>
+        <p>Delicie-se com nossos pães fresquinhos! Feitos com amor e ingredientes selecionados, perfeitos para qualquer momento.</p>
+        <div class="hero__ctas">
+          <a href="#cardapio" class="btn btn--primary btn--lg">VER CARDÁPIO <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></a>
+          <a href="https://wa.me/5511970277484?text=Oi!%20Gostaria%20de%20saber%20mais%20sobre%20os%20produtos" target="_blank" class="btn btn--whatsapp btn--lg">CHAMAR NO WHATSAPP</a>
+        </div>
+      </div>
+      <div class="hero__images">
+        <div class="hero__img hero__img--basket">
+          <img src="assets/images/cesta-paes.png" alt="Cesta de pães">
+        </div>
+        <div class="hero__img hero__img--bag">
+          <img src="assets/images/saco-paes.png" alt="Saco de pães">
+        </div>
+      </div>
+    </div>
+    <div class="hero__bg-pattern"></div>
+  </section>
+
+  <!-- Paes -->
+  <section id="cardapio" class="section section--paes">
+    <div class="container">
+      <h2 class="section__title"><span class="title-line"></span> PÃES</h2>
+      <div class="products-grid products-grid--3">
+
+        <div class="product-card" data-name="Pão Francês" data-price="0.50">
+          <div class="product-card__img">
+            <img src="assets/images/pao-frances.png" alt="Pão Francês">
+          </div>
+          <div class="product-card__info">
+            <h3>Pão Francês (1 unid.)</h3>
+            <p>O pãozinho francês mais tradicional da região!</p>
+            <span class="product-card__price">R$ 0,50</span>
+            <div class="product-card__actions">
+              <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+              <span class="qty-value">0</span>
+              <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+              <button class="btn btn--add" onclick="addToCart(this)">Adicionar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-name="Pão de Leite" data-price="0.50">
+          <div class="product-card__img">
+            <img src="assets/images/pao-leite.png" alt="Pão de Leite">
+          </div>
+          <div class="product-card__info">
+            <h3>Pão de Leite (1 unid.)</h3>
+            <p>O pãozinho de leite mais tradicional da região!</p>
+            <span class="product-card__price">R$ 0,50</span>
+            <div class="product-card__actions">
+              <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+              <span class="qty-value">0</span>
+              <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+              <button class="btn btn--add" onclick="addToCart(this)">Adicionar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-name="Pão de Batata" data-price="0.60">
+          <div class="product-card__img">
+            <img src="assets/images/pao-batata.png" alt="Pão de Batata">
+          </div>
+          <div class="product-card__info">
+            <h3>Pão de Batata (1 unid.)</h3>
+            <p>O pãozinho de batata mais gostoso da região!</p>
+            <span class="product-card__price">R$ 0,60</span>
+            <div class="product-card__actions">
+              <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+              <span class="qty-value">0</span>
+              <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+              <button class="btn btn--add" onclick="addToCart(this)">Adicionar</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Bolos -->
+  <section class="section section--bolos">
+    <div class="container">
+      <h2 class="section__title"><span class="title-line"></span> BOLOS</h2>
+      <div class="products-grid products-grid--4">
+
+        <div class="product-card product-card--small" data-name="Bolo de Cereja" data-price="1.20">
+          <div class="product-card__img">
+            <img src="assets/images/bolo-cereja.png" alt="Bolo de Cereja">
+          </div>
+          <div class="product-card__info">
+            <h3>Bolo de Cereja</h3>
+            <p>Saboreie o melhor bolo de cereja da região.</p>
+            <span class="product-card__price">R$ 1,20 (Fatia)</span>
+            <div class="product-card__actions">
+              <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+              <span class="qty-value">0</span>
+              <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+              <button class="btn btn--add" onclick="addToCart(this)">Adicionar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card product-card--small" data-name="Bolo de Trigo" data-price="1.40">
+          <div class="product-card__img">
+            <img src="assets/images/bolo-trigo.png" alt="Bolo de Trigo">
+          </div>
+          <div class="product-card__info">
+            <h3>Bolo de Trigo</h3>
+            <p>Saboreie o nosso bolo de trigo.</p>
+            <span class="product-card__price">R$ 1,40 (Fatia)</span>
+            <div class="product-card__actions">
+              <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+              <span class="qty-value">0</span>
+              <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+              <button class="btn btn--add" onclick="addToCart(this)">Adicionar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card product-card--small" data-name="Bolo de Cereja Especial" data-price="1.20">
+          <div class="product-card__img">
+            <img src="assets/images/bolo-cereja2.png" alt="Bolo de Cereja">
+          </div>
+          <div class="product-card__info">
+            <h3>Bolo de Cereja Especial</h3>
+            <p>Saboreie o melhor bolo de cereja da região.</p>
+            <span class="product-card__price">R$ 1,20 (Fatia)</span>
+            <div class="product-card__actions">
+              <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+              <span class="qty-value">0</span>
+              <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+              <button class="btn btn--add" onclick="addToCart(this)">Adicionar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card product-card--small" data-name="Bolo de Trigo Integral" data-price="1.00">
+          <div class="product-card__img">
+            <img src="assets/images/bolo-trigo2.png" alt="Bolo de Trigo">
+          </div>
+          <div class="product-card__info">
+            <h3>Bolo de Trigo Integral</h3>
+            <p>Saboreie o nosso bolo de trigo integral.</p>
+            <span class="product-card__price">R$ 1,00 (Fatia)</span>
+            <div class="product-card__actions">
+              <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+              <span class="qty-value">0</span>
+              <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+              <button class="btn btn--add" onclick="addToCart(this)">Adicionar</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Banners Promocionais -->
+  <section class="section section--banners">
+    <div class="container">
+      <div class="banners-grid">
+        <a href="https://wa.me/5511970277484?text=Oi!%20Quero%20saber%20sobre%20p%C3%A3es%20para%20hamb%C3%BArguer" target="_blank" class="banner-card banner-card--hamburger">
+          <div class="banner-card__content">
+            <h3>PÃES PARA<br>HAMBÚRGUER</h3>
+            <p>A PARTIR DE<br><strong>R$ 0,60</strong></p>
+            <span class="btn btn--small">PEDIR PELO WHATSAPP</span>
+          </div>
+        </a>
+        <a href="https://wa.me/5511970277484?text=Oi!%20Quero%20saber%20sobre%20salgados%20para%20eventos" target="_blank" class="banner-card banner-card--salgados">
+          <div class="banner-card__content">
+            <h3>SALGADOS PARA<br>EVENTOS</h3>
+            <p>COM ATÉ<br><strong>50% OFF</strong></p>
+            <span class="btn btn--small">PEDIR PELO WHATSAPP</span>
+          </div>
+        </a>
+        <a href="https://wa.me/5511970277484?text=Oi!%20Gostaria%20de%20saber%20sobre%20fornecimento%20para%20restaurantes" target="_blank" class="banner-card banner-card--restaurantes">
+          <div class="banner-card__content">
+            <h3>FORNECEMOS PARA<br>RESTAURANTES</h3>
+            <p>Fale conosco e faça<br>seu orçamento</p>
+            <span class="btn btn--small">FALAR COM VENDEDOR</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bebidas e Lanches -->
+  <section class="section section--lanches">
+    <div class="container">
+      <div class="lanches__header">
+        <h2 class="section__title--alt">ESCOLHA SUA BEBIDA E<br>SEU LANCHE</h2>
+        <p>Compre seu lanche com a gente e garanta a felicidade da sua família</p>
+        <a href="https://wa.me/5511970277484?text=Oi!%20Quero%20fazer%20um%20pedido%20de%20lanches" target="_blank" class="btn btn--whatsapp">PEDIR PELO WHATSAPP</a>
+      </div>
+      <div class="lanches__grid">
+        <div class="lanche-item">
+          <img src="assets/images/lanche-1.png" alt="Lanche">
+        </div>
+        <div class="lanche-item">
+          <img src="assets/images/lanche-2.png" alt="Lanche">
+        </div>
+        <div class="lanche-item">
+          <img src="assets/images/lanche-3.png" alt="Lanche">
+        </div>
+        <div class="lanche-item">
+          <img src="assets/images/lanche-4.png" alt="Lanche">
+        </div>
+        <div class="lanche-item">
+          <img src="assets/images/lanche-5.png" alt="Lanche">
+        </div>
+        <div class="lanche-item">
+          <img src="assets/images/lanche-6.png" alt="Lanche">
+        </div>
+        <div class="lanche-item">
+          <img src="assets/images/lanche-7.png" alt="Lanche">
+        </div>
+        <div class="lanche-item">
+          <img src="assets/images/lanche-8.png" alt="Lanche">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video -->
+  <section class="section section--video">
+    <div class="container">
+      <h2 class="section__title section__title--light">
+        <span class="wheat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="#D4A017"><path d="M12 2C11.5 4 10 6 8 7.5C6 9 4.5 10 3 10.5C4 11.5 5.5 12 7 12C8.5 12 10 11.5 11 10.5C10 12.5 8.5 14 7 15C5.5 16 4 16.5 3 17C4.5 18 6.5 18.5 8.5 18C10.5 17.5 12 16.5 13 15C13 17 12.5 19 12 21L12 21C13 21 14 19 14.5 17C15 15 15 13 14.5 11.5C16 13 18 14 20 14.5C20 13 19 11 17.5 9.5C16 8 14 7 12 6.5C13.5 5.5 14 4 14 2H12Z"/></svg></span>
+        VEJA COMO NOSSOS<br>PÃES SÃO FEITOS
+      </h2>
+      <div class="video__wrapper">
+        <div class="video__placeholder" id="videoPlayer">
+          <img src="assets/images/video-thumb.jpg" alt="Nosso processo de produção">
+          <button class="video__play-btn" aria-label="Reproduzir vídeo">
+            <svg viewBox="0 0 80 80" fill="none">
+              <circle cx="40" cy="40" r="38" fill="rgba(255,255,255,0.7)" stroke="white" stroke-width="3"/>
+              <polygon points="32,24 60,40 32,56" fill="rgba(0,0,0,0.6)"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA WhatsApp Section -->
+  <section class="section section--cta">
+    <div class="container section--cta__inner">
+      <h2>Faça seu pedido agora mesmo!</h2>
+      <p>Atendemos por WhatsApp de segunda a sábado, das 6h às 20h. Entrega rápida na região!</p>
+      <a href="https://wa.me/5511970277484?text=Oi!%20Gostaria%20de%20fazer%20um%20pedido" target="_blank" class="btn btn--whatsapp btn--lg">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        CHAMAR NO WHATSAPP
+      </a>
+    </div>
+  </section>
+
+  <!-- Localizacao -->
+  <section id="localizacao" class="section section--localizacao">
+    <div class="container">
+      <h2 class="section__title"><span class="title-line"></span> ONDE ESTAMOS</h2>
+      <div class="localizacao__grid">
+        <div class="localizacao__map">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.197654736498!2d-46.65529032383108!3d-23.56116046195498!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c7dbffffff%3A0x0!2zMjPCsDMzJzQwLjIiUyA0NsijMzknMTEuMCJX!5e0!3m2!1spt-BR!2sbr!4v1710000000000!5m2!1spt-BR!2sbr"
+            width="100%"
+            height="100%"
+            style="border:0; border-radius: 12px;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Localização Panificadora Maranata">
+          </iframe>
+        </div>
+        <div class="localizacao__info">
+          <div class="localizacao__address">
+            <span class="localizacao__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="var(--color-primary)"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></span>
+            <div>
+              <strong>Panificadora Maranata</strong>
+              <p>Rua Exemplo, 123 - Centro<br>São Paulo - SP, 01000-000</p>
+            </div>
+          </div>
+          <div class="localizacao__hours">
+            <span class="localizacao__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="var(--color-primary)"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg></span>
+            <div>
+              <strong>Horário de Funcionamento</strong>
+              <p>Segunda a Sexta: 6h às 20h<br>Sábado: 6h às 18h<br>Domingo: 7h às 12h</p>
+            </div>
+          </div>
+          <div class="localizacao__phone">
+            <span class="localizacao__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="var(--color-primary)"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span>
+            <div>
+              <strong>Telefone / WhatsApp</strong>
+              <p>(11) 97027-7484</p>
+            </div>
+          </div>
+          <div class="localizacao__buttons">
+            <a href="https://www.google.com/maps/dir/?api=1&destination=-23.5612,-46.6531" target="_blank" class="btn btn--maps">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Google Maps
+            </a>
+            <a href="https://waze.com/ul?ll=-23.5612,-46.6531&navigate=yes" target="_blank" class="btn btn--waze">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.54 6.63c.69 1.34 1.07 2.82 1.07 4.37 0 3.12-1.56 5.88-3.94 7.54a2.47 2.47 0 01.4 1.35c0 1.38-1.12 2.5-2.5 2.5-.98 0-1.83-.57-2.24-1.39H10.67c-.41.82-1.26 1.39-2.24 1.39-1.38 0-2.5-1.12-2.5-2.5 0-.48.14-.93.38-1.31C3.74 16.85 2 13.88 2 10.5 2 5.81 5.81 2 10.5 2c1.77 0 3.42.54 4.79 1.47A9.457 9.457 0 0120.54 6.63zM10 9c0-.55-.45-1-1-1s-1 .45-1 1 .45 1 1 1 1-.45 1-1zm5 0c0-.55-.45-1-1-1s-1 .45-1 1 .45 1 1 1 1-.45 1-1zm-1.08 4.01c-.39-.26-.93-.16-1.19.23-.43.65-1.07.99-1.73.99s-1.3-.34-1.73-.99c-.26-.39-.8-.49-1.19-.23-.39.26-.49.8-.23 1.19.71 1.07 1.82 1.69 3.15 1.69s2.44-.62 3.15-1.69c.26-.39.16-.93-.23-1.19z"/></svg>
+              Waze
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contato" class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="logo-text">
+          <span class="logo-title">PANIFICADORA</span>
+          <span class="logo-subtitle">MARANATA</span>
+        </div>
+        <p>Os melhores pães da cidade, feitos com amor e dedicação.</p>
+        <a href="https://wa.me/5511970277484" target="_blank" class="footer__whatsapp-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          (11) 97027-7484
+        </a>
+      </div>
+      <div class="footer__links">
+        <h4>Links</h4>
+        <a href="#inicio">Início</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <div class="footer__contact">
+        <h4>Contato</h4>
+        <p>(11) 97027-7484</p>
+        <p>contato@panificadoramaranata.com</p>
+        <a href="https://wa.me/5511970277484" target="_blank" class="btn btn--whatsapp btn--sm footer__cta-btn">Fale Conosco</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container">
+        <p>&copy; 2026 Panificadora Maranata. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Carrinho Lateral -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-sidebar__header">
+      <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle; margin-right: 6px;"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>Seu Pedido</h3>
+      <button class="cart-sidebar__close" onclick="toggleCart()">&times;</button>
+    </div>
+    <div class="cart-sidebar__items" id="cartItems">
+      <p class="cart-empty">Seu carrinho está vazio.<br>Adicione produtos do cardápio!</p>
+    </div>
+    <div class="cart-sidebar__footer" id="cartFooter" style="display:none">
+      <div class="cart-sidebar__total">
+        <span>Total:</span>
+        <strong id="cartTotal">R$ 0,00</strong>
+      </div>
+      <button class="btn btn--whatsapp btn--lg cart-sidebar__checkout" onclick="checkout()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        FINALIZAR PELO WHATSAPP
+      </button>
+      <button class="btn btn--outline btn--sm cart-sidebar__clear" onclick="clearCart()">Limpar Carrinho</button>
+    </div>
+  </aside>
+
+  <!-- Botao Flutuante WhatsApp -->
+  <a href="https://wa.me/5511970277484?text=Oi!%20Vim%20pelo%20site%20e%20gostaria%20de%20fazer%20um%20pedido" target="_blank" class="whatsapp-float" aria-label="Chamar no WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span class="whatsapp-float__label">Peça pelo WhatsApp</span>
+  </a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
